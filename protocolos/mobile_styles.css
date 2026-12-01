@@ -194,6 +194,8 @@
     /* Lista de documentos */
     .lista-documentos {
         gap: 15px;
+        width: 85%;
+        margin: auto
     }
 
     /* Item: columna y centrado */

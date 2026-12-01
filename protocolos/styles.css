@@ -40,6 +40,8 @@ a:hover {
     display: flex;
     flex-direction: column;
     gap: 20px;
+    width: 60%;
+    margin:auto
 }
 
 .item {
@@ -70,6 +72,10 @@ a:hover {
 
 .info strong {
     font-size: 20px;
+}
+
+.lista-documentos .item:hover {
+    text-decoration: none;
 }
 
 .fecha {

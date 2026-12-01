@@ -1,87 +1,57 @@
-const contenedorDosieres = document.querySelector(".concursos-muestra");
-const contenedorDiseno = document.querySelector(".concursos-muestra-2");
-const JSON_URL = "./documentos_concursos.json";
+const JSON_URL = "documentos_protocolos.json";
 
-async function cargarDosieres() {
+let documentos = [];
+
+async function cargarDocumentos() {
+  const contenedor = document.querySelector(".protocolos-muestra");
+
+  if (!contenedor) return;
+
   try {
-    const res = await fetch(JSON_URL);
-    const documentos = await res.json();
+    const res = await fetch(`${JSON_URL}?v=${Date.now()}`);
 
-    // Filtrar y ordenar dosieres
-    const dosieres = documentos
-      .filter(doc => {
-        if (Array.isArray(doc.tipo_concurso)) {
-          return doc.tipo_concurso.includes("Tesis");
-        }
-        return doc.tipo_concurso === "Tesis";
-      })
-      .sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
-
-    if (dosieres.length === 0) {
-      contenedorDosieres.innerHTML = "<p>No se encontraron dosieres.</p>";
-    } else {
-      const html = `<div class="grid-informes">
-        ${dosieres.map(doc => {
-          const anio = new Date(doc.fecha).getFullYear();
-          return `
-            <div class="tarjeta-informe">
-              <a href="${doc.archivo}" target="_blank" rel="noopener noreferrer">
-                <img src="${doc.portada}" alt="Portada de ${doc.titulo}">
-                <h4>${anio}</h4>
-                <h3>${doc.titulo}</h3>
-              </a>
-            </div>
-          `;
-        }).join("")}
-      </div>`;
-      contenedorDosieres.innerHTML = html;
+    if (!res.ok) {
+      throw new Error("No se pudo cargar el JSON");
     }
 
-  } catch (error) {
-    contenedorDosieres.innerHTML = `<p>Error al cargar los dosieres.</p>`;
-    console.error("Error al cargar dosieres:", error);
-  }
-};
+    documentos = await res.json();
 
-async function cargarDiseno() {
-  try {
-    const res = await fetch(JSON_URL);
-    const documentos = await res.json();
+    // Ordenar del más reciente al más antiguo
+    documentos.sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
 
-    const disenos = documentos
-      .filter(doc => {
-        if (Array.isArray(doc.tipo_concurso)) {
-          return doc.tipo_concurso.includes("Diseño");
-        }
-        return doc.tipo_concurso === "Diseño";
-      })
-      .sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
-
-    if (disenos.length === 0) {
-      contenedorDiseno.innerHTML = "<p>No se encontraron documentos de diseño.</p>";
-    } else {
-      const html = `<div class="grid-informes">
-        ${disenos.map(doc => {
-          const anio = new Date(doc.fecha).getFullYear();
-          return `
-            <div class="tarjeta-informe">
-              <a href="${doc.archivo}" target="_blank" rel="noopener noreferrer">
-                <img src="${doc.portada}" alt="Portada de ${doc.titulo}">
-                <h4>${anio}</h4>
-                <h3>${doc.titulo}</h3>
-              </a>
+    // Generar lista de documentos
+    contenedor.innerHTML = `
+      <div class="lista-documentos">
+        ${documentos.map(d => `
+          <a class="item" href="${d.archivo}" target="_blank">
+            <img src="${d.portada}" alt="Portada de ${d.titulo}">
+            <div class="info">
+              <span class="fecha">${formatearFecha(d.fecha)}</span>
+              <strong>${d.titulo}</strong>
+              <div class="tags-div">
+                Ámbito de aplicación:
+                <span class="tag tag-ambito">${d.ambito_aplicacion}</span>
+              </div>
             </div>
-          `;
-        }).join("")}
-      </div>`;
-      contenedorDiseno.innerHTML = html;
-    }
+          </a>
+        `).join("")}
+      </div>
+    `;
 
   } catch (error) {
-    contenedorDiseno.innerHTML = `<p>Error al cargar los dosieres.</p>`;
-    console.error("Error al cargar documentos de diseño:", error);
+    contenedor.innerHTML = `<p>Error al cargar los documentos.</p>`;
+    console.error("Error al cargar los documentos:", error);
   }
-};
+}
+
+document.addEventListener("DOMContentLoaded", cargarDocumentos);
+
+// Formato de fecha
+function formatearFecha(fechaISO) {
+  const opciones = { year: "numeric", month: "long" };
+  const fecha = new Date(fechaISO).toLocaleDateString("es-AR", opciones);
+  return fecha.charAt(0).toUpperCase() + fecha.slice(1);
+}
 
 document.addEventListener('DOMContentLoaded', function () {
   const menuToggle = document.getElementById('menu-toggle');
@@ -117,6 +87,3 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 });
-
-cargarDosieres();
-cargarDiseno();
