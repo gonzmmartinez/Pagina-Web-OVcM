@@ -22,12 +22,10 @@ Raw1 <- read_sheet(ss = planilla, sheet = "Denuncias_SUD")
 Raw2 <- read_sheet(ss = planilla, sheet = "SUD_db_completa")
 
 ######### DICCIONARIOS #########
-Mes_orden <- data.frame(Mes_num = 1:12) %>%
-  mutate(Mes = str_to_title(as.character(month(
-    make_date(2026, Mes_num, 1),
-    label = TRUE,
-    abbr = FALSE,
-    locale = "es_AR.UTF-8"))))
+Mes_orden <- data.frame(Mes_num = 1:12,
+                        Mes = c("Enero", "Febrero", "Marzo", "Abril",
+                                "Mayo", "Junio", "Julio", "Agosto",
+                                "Septiembre", "Octubre", "Noviembre", "Diciembre"))
 
 ######### TRANSFORMAR DATOS #########
 # Tipo de denuncias
@@ -78,7 +76,7 @@ Data3 <- Raw2 %>%
 Poblacion <- read_sheet(ss = planilla, sheet = "Poblacion") %>%
   mutate(Año = as.character(Año))
 Data4 <- Raw2 %>%
-  filter(Tipo %in% c("Género", "Familiar")) %>%
+  filter(Tipo %in% c("Género", "Familiar", "No penal")) %>%
   mutate(Año = as.character(Año)) %>%
   group_by(Año, Departamento) %>%
   summarise(Cantidad = sum(Cantidad)) %>%
