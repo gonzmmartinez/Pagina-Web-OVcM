@@ -1,5 +1,16 @@
 [
   {
+    "slug": "manual-clinico-atencion-integra-vg-oms",
+    "titulo": "Manual clínico: atención integral de salud en situaciones de violencias por motivos de género. Herramientas para equipos de salud",
+    "autor": ["Organización Panamericana de la Salud", "Organización Mundial de la Salud", "Ministerio de Salud de Argentina"],
+    "fecha": "2022-01-01",
+    "tipo_documento": "Herramientas",
+    "tema": ["Salud"],
+    "coleccion": "",
+    "archivo": "https://ovcmsalta.gob.ar/wp-content/uploads/2026/12/Manual_clinico_salud_OMS.pdf",
+    "portada": "https://ovcmsalta.gob.ar/wp-content/uploads/2026/12/Manual_clinico_salud_OMS-pdf.jpg"
+  },
+  {
     "slug": "dossier-tesis-2026",
     "titulo": "Dossier Tesis de Grado con Perspectiva de Género - 2026",
     "autor": ["Observatorio de Violencia contra las Mujeres"],
