@@ -205,7 +205,15 @@
         align-items: center;
     }
 
-    .item img {
+    /* Contenido: imagen e información */
+    .contenido-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+    }
+
+    .contenido-item img {
         width: 50%;
         height: auto;
     }
@@ -214,11 +222,25 @@
     .info {
         display: flex;
         flex-direction: column;
+        align-items: center;
+        text-align: center;
         font-size: 1rem;
         padding: 10px;
         padding-bottom: 30px;
-        gap: 5px;
+        gap: 15px;
         width: 90%;
+    }
+
+    /* Botones de descarga */
+    .acciones {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .item.expandido .acciones {
+        padding: 15px 0 50px 0;
     }
 
     .info strong {
@@ -272,8 +294,9 @@
     /* Tags div y tag */
     .tags-div {
         gap: 5px;
-        line-height: 25px;
+        line-height: 1.5;
         flex-wrap: wrap;
+        justify-content: center;
     }
 
     .tag {
@@ -291,7 +314,7 @@
     .muestra-descripcion {
         flex-direction: column;
         gap: 15px;
-        width: 90%;
+        width: 90% !important;
         margin: 30px auto;
         margin-bottom: 60px;
     }
@@ -309,6 +332,7 @@
     .muestra-descripcion .texto {
         font-size: 0.9rem;
         text-align: center;
+        width: 100%;
     }
 
     /* BOTONERA */
@@ -334,6 +358,6 @@
     }
 
     .titulo-seccion h2 {
-        width: 80%;
+        width: 90%;
     }
 }

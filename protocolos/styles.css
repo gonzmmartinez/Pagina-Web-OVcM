@@ -51,6 +51,22 @@ a:hover {
     border-radius: 8px;
     overflow: hidden;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    cursor: pointer;
+}
+
+.item {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    cursor: pointer;
+}
+
+.contenido-item {
+    display: flex;
 }
 
 .item img {
@@ -58,6 +74,24 @@ a:hover {
     height: 212px;
     object-fit: cover;
     flex-shrink: 0;
+}
+
+.acciones {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    transition: max-height 0.3s ease, opacity 0.3s ease, padding 0.3s ease;
+}
+
+.item.expandido .acciones {
+    max-height: 120px;
+    opacity: 1;
+    padding: 15px 0 30px 0;
 }
 
 .info {
@@ -76,6 +110,33 @@ a:hover {
 
 .lista-documentos .item:hover {
     text-decoration: none;
+}
+
+.boton-descarga {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 15px;
+    background-color: var(--main-color);
+    color: white;
+    font-family: 'Exo', sans-serif;
+    font-size: 1rem;
+    text-decoration: none;
+    font-weight: 500;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.25s ease;
+}
+
+.boton-descarga:hover {
+    background-color: var(--accent-color-dark);
+    color: white;
+    text-decoration: none;
+}
+
+.boton-descarga img {
+    width: 25px;
+    height: 25px;
 }
 
 .fecha {
@@ -204,21 +265,32 @@ a:hover {
 }
 
 .tags-div {
+    display: flex;
+    align-items: flex-start;
     font-size: 0.75rem;
     color: #333;
     gap: 10px;
-    margin: 5px
+    margin: 5px;
 }
 
 .tag {
+    display: inline-block;
+    width: 300px;
+    box-sizing: border-box;
+
     background-color: #ddd;
     color: #333;
     font-size: 0.75rem;
     padding: 5px 10px;
-    border-radius: 999px;
+    border-radius: 10px;
+
     cursor: pointer;
     transition: background-color 0.2s ease;
     user-select: none;
+
+    overflow-wrap: break-word;
+    text-align: center;
+    line-height: 1.5;
 }
 
 .tag:hover {
@@ -227,16 +299,6 @@ a:hover {
 
 .tag-tipo {
     background-color: #D81159;
-    color: white;
-}
-
-.tag-coleccion {
-    background-color: #0EAD69;
-    color: white;
-}
-
-.tag-tema {
-    background-color: #4D80CF;
     color: white;
 }
 
@@ -395,4 +457,10 @@ detalle-info table {
   text-align: center;
   width: 100%;
   max-width: 700px;
+}
+
+.barra-horizontal {
+    width: 75%;
+    color: #fafafa;
+    margin: 100px auto 50px auto
 }

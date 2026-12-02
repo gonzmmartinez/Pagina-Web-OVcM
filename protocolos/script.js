@@ -1,3 +1,4 @@
+
 const JSON_URL = "documentos_protocolos.json";
 
 let documentos = [];
@@ -23,20 +24,61 @@ async function cargarDocumentos() {
     contenedor.innerHTML = `
       <div class="lista-documentos">
         ${documentos.map(d => `
-          <a class="item" href="${d.archivo}" target="_blank">
+          <div class="item">
+        <div class="contenido-item">
             <img src="${d.portada}" alt="Portada de ${d.titulo}">
             <div class="info">
-              <span class="fecha">${formatearFecha(d.fecha)}</span>
-              <strong>${d.titulo}</strong>
-              <div class="tags-div">
-                Ámbito de aplicación:
-                <span class="tag tag-ambito">${d.ambito_aplicacion}</span>
-              </div>
+                <span class="fecha">${formatearFecha(d.fecha)}</span>
+                <strong>${d.titulo}</strong>
+                <div class="tags-div">
+                    Ámbito de aplicación:
+                    <span class="tag tag-ambito">${d.ambito_aplicacion}</span>
+                </div>
             </div>
-          </a>
+        </div>
+
+        <div class="acciones">
+        <a class="boton-descarga" href="${d.archivo}" target="_blank" download>
+            <img src="svg/descargar_documento.svg" alt="" class="icono-descarga" />
+            DESCARGAR DOCUMENTO
+        </a>
+
+        ${d.anexo ? `
+            <a class="boton-descarga" href="${d.anexo}" target="_blank" download>
+                <img src="svg/descargar_documento.svg" alt="" class="icono-descarga" />
+                DESCARGAR ANEXO
+            </a>
+        ` : ""}
+    </div> 
+    </div>
         `).join("")}
       </div>
     `;
+
+    // Comportamiento de expansión de tarjetas
+    const items = contenedor.querySelectorAll(".item");
+
+    items.forEach(item => {
+      item.addEventListener("click", () => {
+
+        // Cerrar las demás tarjetas
+        items.forEach(otro => {
+          if (otro !== item) {
+            otro.classList.remove("expandido");
+          }
+        });
+
+        // Abrir o cerrar la tarjeta seleccionada
+        item.classList.toggle("expandido");
+      });
+    });
+
+    // Evitar que el botón de descarga active la expansión
+    contenedor.querySelectorAll(".boton-descarga").forEach(boton => {
+      boton.addEventListener("click", e => {
+        e.stopPropagation();
+      });
+    });
 
   } catch (error) {
     contenedor.innerHTML = `<p>Error al cargar los documentos.</p>`;
@@ -45,6 +87,7 @@ async function cargarDocumentos() {
 }
 
 document.addEventListener("DOMContentLoaded", cargarDocumentos);
+
 
 // Formato de fecha
 function formatearFecha(fechaISO) {

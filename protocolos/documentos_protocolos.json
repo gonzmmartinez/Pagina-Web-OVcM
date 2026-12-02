@@ -5,7 +5,8 @@
     "fecha": "2026-12-01",
     "ambito_aplicacion": "Todo el personal que tenga contacto directo con usuarios/as del servicio de salud",
     "archivo": "https://ovcmsalta.gob.ar/wp-content/uploads/2026/12/Protocolo_unico_de_atencion_sanitaria_ante_violencia_de_genero_OVcM.pdf",
-    "portada": "https://ovcmsalta.gob.ar/wp-content/uploads/2026/12/Protocolo_unico_de_atencion_sanitaria_ante_violencia_de_genero_OVcM-pdf.jpg"
+    "portada": "https://ovcmsalta.gob.ar/wp-content/uploads/2026/12/Protocolo_unico_de_atencion_sanitaria_ante_violencia_de_genero_OVcM-pdf.jpg",
+    "anexo": ""
   },
   {
     "slug": "ministerio-asuntos-indigenas",
@@ -13,7 +14,8 @@
     "fecha": "2018-10-02",
     "ambito_aplicacion": "Agentes estatales del Ministerio de Asuntos Indígenas y Desarrollo Social",
     "archivo": "https://ovcmsalta.gob.ar/wp-content/uploads/2023/10/6.-Protocolo-de-Abordaje-de-Situaciones-de-Violencia-de-Genero-para-Agentes-Estatales-en-el-ambito-del-Ministerio-de-Asuntos-Indigenas-y-Desarrollo-Social-de-la-provincia-de-Salta-Resolucion-561.pdf",
-    "portada": "https://ovcmsalta.gob.ar/wp-content/uploads/2023/10/6.-Protocolo-de-Abordaje-de-Situaciones-de-Violencia-de-Genero-para-Agentes-Estatales-en-el-ambito-del-Ministerio-de-Asuntos-Indigenas-y-Desarrollo-Social-de-la-provincia-de-Salta-Resolucion-561-pdf.jpg"
+    "portada": "https://ovcmsalta.gob.ar/wp-content/uploads/2023/10/6.-Protocolo-de-Abordaje-de-Situaciones-de-Violencia-de-Genero-para-Agentes-Estatales-en-el-ambito-del-Ministerio-de-Asuntos-Indigenas-y-Desarrollo-Social-de-la-provincia-de-Salta-Resolucion-561-pdf.jpg",
+    "anexo": ""
   },
   {
     "slug": "espacios-educativos",
@@ -21,7 +23,8 @@
     "fecha": "2019-06-17",
     "ambito_aplicacion": "Establecimientos educativos del Sistema Educativo Provincial",
     "archivo": "https://ovcmsalta.gob.ar/wp-content/uploads/2023/10/5.-Protocolo-de-Intervencion-ante-situaciones-de-Maltrato-Infantil-Abuso-Sexual-y-violencia-de-Genero-en-espacios-educativos.-Resolucion-N%C2%B0-546-D.pdf",
-    "portada": "https://ovcmsalta.gob.ar/wp-content/uploads/2023/10/5.-Protocolo-de-Intervencion-ante-situaciones-de-Maltrato-Infantil-Abuso-Sexual-y-violencia-de-Genero-en-espacios-educativos.-Resolucion-N%C2%B0-546-D-pdf.jpg"
+    "portada": "https://ovcmsalta.gob.ar/wp-content/uploads/2023/10/5.-Protocolo-de-Intervencion-ante-situaciones-de-Maltrato-Infantil-Abuso-Sexual-y-violencia-de-Genero-en-espacios-educativos.-Resolucion-N%C2%B0-546-D-pdf.jpg",
+    "anexo": "http://ovcmsalta.gob.ar/wp-content/uploads/2023/10/FLUJOGRAMA-COLOR.pdf"
   },
   {
     "slug": "ministerio-economia",
@@ -29,7 +32,8 @@
     "fecha": "2019-07-02",
     "ambito_aplicacion": "Agentes y dependencias del Ministerio de Economía",
     "archivo": "https://ovcmsalta.gob.ar/wp-content/uploads/2023/10/4.-Guia-para-el-abordaje-de-situaciones-de-violencia-de-genero-para-agentes-del-Ministerio-de-Economia.-Resolucion-N%C2%B0-101.pdf",
-    "portada": "https://ovcmsalta.gob.ar/wp-content/uploads/2023/10/4.-Guia-para-el-abordaje-de-situaciones-de-violencia-de-genero-para-agentes-del-Ministerio-de-Economia.-Resolucion-N%C2%B0-101-pdf.jpg"
+    "portada": "https://ovcmsalta.gob.ar/wp-content/uploads/2023/10/4.-Guia-para-el-abordaje-de-situaciones-de-violencia-de-genero-para-agentes-del-Ministerio-de-Economia.-Resolucion-N%C2%B0-101-pdf.jpg",
+    "anexo": ""
   },
   {
     "slug": "violencia-y-discriminacion-laboral",
@@ -37,7 +41,8 @@
     "fecha": "2023-10-01",
     "ambito_aplicacion": "Relaciones laborales del sector público o privado",
     "archivo": "https://ovcmsalta.gob.ar/wp-content/uploads/2023/10/3.-Modelo-de-Protocolo-de-accion-institucional-para-la-prevencion-e-intervencion-ante-situaciones-de-violencia-laboral-discriminacion-de-genero-u-orientacion-sexual-en-el-ambito-laboral.pdf",
-    "portada": "https://ovcmsalta.gob.ar/wp-content/uploads/2023/10/3.-Modelo-de-Protocolo-de-accion-institucional-para-la-prevencion-e-intervencion-ante-situaciones-de-violencia-laboral-discriminacion-de-genero-u-orientacion-sexual-en-el-ambito-laboral-pdf.jpg"
+    "portada": "https://ovcmsalta.gob.ar/wp-content/uploads/2023/10/3.-Modelo-de-Protocolo-de-accion-institucional-para-la-prevencion-e-intervencion-ante-situaciones-de-violencia-laboral-discriminacion-de-genero-u-orientacion-sexual-en-el-ambito-laboral-pdf.jpg",
+    "anexo": ""
   },
   {
     "slug": "atencion-sanitaria",
@@ -45,7 +50,8 @@
     "fecha": "2018-06-07",
     "ambito_aplicacion": "Todo el personal que tenga contacto directo con usuarios/as del servicio de salud",
     "archivo": "https://ovcmsalta.gob.ar/wp-content/uploads/2023/10/2.-Protocolo-Salud.pdf",
-    "portada": "https://ovcmsalta.gob.ar/wp-content/uploads/2023/10/2.-Protocolo-Salud-pdf.jpg"
+    "portada": "https://ovcmsalta.gob.ar/wp-content/uploads/2023/10/2.-Protocolo-Salud-pdf.jpg",
+    "anexo": ""
   },
   {
     "slug": "agentes-estatales",
@@ -53,6 +59,7 @@
     "fecha": "2023-09-29",
     "ambito_aplicacion": "Agentes de la Administración Pública provincial",
     "archivo": "https://ovcmsalta.gob.ar/wp-content/uploads/2023/10/1.-PROT-Guia-para-el-abordaje-de-situaciones-de-violencia-de-genero-para-agentes-estatales.pdf",
-    "portada": "https://ovcmsalta.gob.ar/wp-content/uploads/2023/10/1.-PROT-Guia-para-el-abordaje-de-situaciones-de-violencia-de-genero-para-agentes-estatales-pdf2.jpg"
+    "portada": "https://ovcmsalta.gob.ar/wp-content/uploads/2023/10/1.-PROT-Guia-para-el-abordaje-de-situaciones-de-violencia-de-genero-para-agentes-estatales-pdf2.jpg",
+    "anexo": ""
   }
 ]
