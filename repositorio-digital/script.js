@@ -132,22 +132,28 @@ function renderizar(searchQuery = "") {
   ${generarControlesPaginacion(paginaActual, totalPaginas)}
   <div class="lista-documentos">` +
     docsPagina.map(d => `
-      <div class="item">
+      <div class="item" onclick="window.location.href='?doc=${d.slug}'">
         <img src="${d.portada}" alt="Portada de ${d.titulo}">
+        
         <div class="info">
           <span class="fecha">${formatearFecha(d.fecha)}</span>
-          <a href="?doc=${d.slug}"><strong>${d.titulo}</strong></a>
+
+          <strong>${d.titulo}</strong>
+
           <div class="tags-div">Tipo: ${Array.isArray(d.tipo_documento)
-        ? d.tipo_documento.map(t => `<span class="tag tag-tipo" data-tipo="${t}">${t}</span>`).join(" ")
-        : `<span class="tag tag-tipo" data-tipo="${d.tipo_documento}">${d.tipo_documento}</span>`}
+        ? d.tipo_documento.map(t => `<span class="tag tag-tipo" data-tipo="${t}" onclick="event.stopPropagation()">${t}</span>`).join(" ")
+        : `<span class="tag tag-tipo" data-tipo="${d.tipo_documento}" onclick="event.stopPropagation()">${d.tipo_documento}</span>`}
           </div>
+
           ${d.tema ? `
           <div class="tags-div">Tema: ${Array.isArray(d.tema)
-          ? d.tema.map(t => `<span class="tag tag-tema" data-tema="${t}">${t}</span>`).join(" ")
-          : `<span class="tag tag-tema" data-tema="${d.tema}">${d.tema}</span>`}</div>` : ''}
+          ? d.tema.map(t => `<span class="tag tag-tema" data-tema="${t}" onclick="event.stopPropagation()">${t}</span>`).join(" ")
+          : `<span class="tag tag-tema" data-tema="${d.tema}" onclick="event.stopPropagation()">${d.tema}</span>`}
+          </div>` : ''}
+
           ${d.coleccion ? `
-          <div class="tags-div">Colección: 
-            <span class="tag tag-coleccion" data-coleccion="${d.coleccion}">${d.coleccion}</span>
+          <div class="tags-div">Colección:
+            <span class="tag tag-coleccion" data-coleccion="${d.coleccion}" onclick="event.stopPropagation()">${d.coleccion}</span>
           </div>` : ''}
         </div>
       </div>
@@ -177,6 +183,11 @@ async function mostrarDetalle(slug) {
     const res = await fetch("detalle.html");
     const html = await res.text();
     contenedor.innerHTML = html;
+
+    document.getElementById("boton-regresar").scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
 
     // Portada
     document.getElementById("portada-doc").src = doc.portada;

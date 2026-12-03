@@ -48,7 +48,8 @@ a:hover {
     border: 1px solid #ddd;
     border-radius: 8px;
     overflow: hidden;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 0px 4px rgba(0, 0, 0, 0.05);
+    cursor: pointer;
 }
 
 .item img {
@@ -70,6 +71,14 @@ a:hover {
 
 .info strong {
     font-size: 20px;
+}
+
+.item:hover {
+    box-shadow: 0 0px 20px rgba(0, 0, 0, 0.15);
+}
+
+.item:hover .info strong {
+    color: var(--accent-color-dark);
 }
 
 .fecha {
@@ -540,4 +549,8 @@ detalle-info table {
 @keyframes fadein {
   from { opacity: 0; transform: scale(0.9); }
   to { opacity: 1; transform: scale(1); }
+}
+
+#boton-regresar {
+    scroll-margin-top: 150px;
 }

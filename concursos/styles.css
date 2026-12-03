@@ -390,3 +390,9 @@ detalle-info table {
   width: 100%;
   max-width: 700px;
 }
+
+.barra-horizontal {
+    width: 75%;
+    color: #fafafa;
+    margin: 100px auto 50px auto
+}

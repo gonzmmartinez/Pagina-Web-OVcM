@@ -289,7 +289,7 @@
     .muestra-descripcion {
         flex-direction: column;
         gap: 15px;
-        width: 90%;
+        width: 90% !important;
         margin: 30px auto;
         margin-bottom: 60px;
     }
@@ -307,6 +307,7 @@
     .muestra-descripcion .texto {
         font-size: 0.9rem;
         text-align: center;
+        width: 100%;
     }
 
     /* BOTONERA */
